@@ -2,6 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/configDB.js";
 import configViewEngine from "./config/viewEngine.js";
+import userRoutes from "./routes/user.route.js";
+import homeRoutes from "./routes/home.route.js";
 
 dotenv.config(); // đọc file .env
 
@@ -18,10 +20,11 @@ configViewEngine(app);
 // Kết nối MongoDB
 connectDB();
 
-// Route mặc định (test server)
-app.get("/", (req, res) => {
-  res.send("✅ Server is running successfully!");
-});
+// Web UI Routes (Views with EJS)
+app.use("/", homeRoutes);
+
+// API Routes (JSON responses)
+app.use("/api/users", userRoutes);
 
 // Lắng nghe server
 app.listen(port, () => {

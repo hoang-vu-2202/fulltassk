@@ -1,19 +1,16 @@
-import { Sequelize } from 'sequelize';
+import mongoose from 'mongoose';
 
-// thay 'node_fulltask', 'root', '1234567@a$' cho đúng DB của bạn
-const sequelize = new Sequelize('fulltask_01', 'root', 'anhtu2202', {
-  host: 'localhost',
-  dialect: 'mysql',
-  logging: false,
-});
-
-let connectDB = async () => {
+const connectDB = async () => {
   try {
-    await sequelize.authenticate();
-    console.log('✅ Connection has been established successfully.');
+    const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/fulltask_db';
+    
+    await mongoose.connect(mongoURI);
+    
+    console.log('✅ MongoDB connected successfully!');
   } catch (error) {
-    console.error('❌ Unable to connect to the database:', error);
+    console.error('❌ MongoDB connection error:', error);
+    process.exit(1);
   }
 };
 
-module.exports = connectDB;
+export default connectDB;

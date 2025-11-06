@@ -1,43 +1,148 @@
-const User = require("../models/user.model");
+import userService from '../services/user.service.js';
 
-exports.getAllUsers = async (req, res) => {
+/**
+ * Controller để lấy tất cả users
+ */
+const getAllUsers = async (req, res) => {
   try {
-    const users = await User.find();
-    res.json(users);
+    const result = await userService.getAllUsers();
+    
+    if (result.success) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    }
+    
+    return res.status(400).json({
+      success: false,
+      message: result.message,
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({
+      success: false,
+      message: 'Lỗi server!',
+      error: error.message,
+    });
   }
 };
 
-exports.createUser = async (req, res) => {
+/**
+ * Controller để tạo user mới
+ */
+const createUser = async (req, res) => {
   try {
-    const { name, email, age } = req.body;
-    const newUser = new User({ name, email, age });
-    await newUser.save();
-    res.status(201).json(newUser);
+    const result = await userService.createNewUser(req.body);
+    
+    if (result.success) {
+      return res.status(201).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    }
+    
+    return res.status(400).json({
+      success: false,
+      message: result.message,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(500).json({
+      success: false,
+      message: 'Lỗi server!',
+      error: error.message,
+    });
   }
 };
 
-exports.updateUser = async (req, res) => {
+/**
+ * Controller để lấy user theo ID
+ */
+const getUserById = async (req, res) => {
   try {
-    const updatedUser = await User.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
-    res.json(updatedUser);
+    const result = await userService.getUserById(req.params.id);
+    
+    if (result.success) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    }
+    
+    return res.status(404).json({
+      success: false,
+      message: result.message,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(500).json({
+      success: false,
+      message: 'Lỗi server!',
+      error: error.message,
+    });
   }
 };
 
-exports.deleteUser = async (req, res) => {
+/**
+ * Controller để cập nhật user
+ */
+const updateUser = async (req, res) => {
   try {
-    await User.findByIdAndDelete(req.params.id);
-    res.json({ message: "User deleted successfully" });
+    const result = await userService.updateUser(req.params.id, req.body);
+    
+    if (result.success) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+        data: result.data,
+      });
+    }
+    
+    return res.status(404).json({
+      success: false,
+      message: result.message,
+    });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(500).json({
+      success: false,
+      message: 'Lỗi server!',
+      error: error.message,
+    });
   }
+};
+
+/**
+ * Controller để xóa user
+ */
+const deleteUser = async (req, res) => {
+  try {
+    const result = await userService.deleteUser(req.params.id);
+    
+    if (result.success) {
+      return res.status(200).json({
+        success: true,
+        message: result.message,
+      });
+    }
+    
+    return res.status(404).json({
+      success: false,
+      message: result.message,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Lỗi server!',
+      error: error.message,
+    });
+  }
+};
+
+export default {
+  getAllUsers,
+  createUser,
+  getUserById,
+  updateUser,
+  deleteUser,
 };

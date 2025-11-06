@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Full Task 01 - REST API using Node.js, Express, and MongoDB",
   "main": "src/server.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
@@ -10,6 +11,7 @@
   "author": "Sỹ Hoàng Vũ",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.3",
     "dotenv": "^16.4.5",
     "ejs": "^3.1.10",

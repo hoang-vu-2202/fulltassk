@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-row {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        input[readonly] {
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #1976D2;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>✏️ Edit User</h2>
+        
+        <form action="/put-crud" method="post">
+            <input type="text" class="form-control" id="id" name="id" value="<%= data._id %>" hidden>
+            
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="inputEmail4">Email (Read-only)</label>
+                    <input type="text" class="form-control" id="email" name="email" 
+                           value="<%= data.email %>" readonly>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="inputEmail4">First Name</label>
+                    <input type="text" class="form-control" id="firstName" name="firstName" 
+                           value="<%= data.firstName %>">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="inputPassword4">Last Name</label>
+                    <input type="text" class="form-control" id="lastName" name="lastName" 
+                           value="<%= data.lastName %>">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputAddress">Address</label>
+                    <input type="text" class="form-control" id="address" name="address" 
+                           placeholder="1234 Main St" value="<%= data.address %>">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="inputCity">Phone Number</label>
+                    <input type="text" class="form-control" id="phoneNumber" name="phoneNumber" 
+                           value="<%= data.phoneNumber %>">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="inputState">Gender</label>
+                    <select id="gender" name="gender" class="form-control">
+                        <option value="male" <%= data.gender === 'male' ? 'selected' : '' %>>Male</option>
+                        <option value="female" <%= data.gender === 'female' ? 'selected' : '' %>>Female</option>
+                        <option value="other" <%= data.gender === 'other' ? 'selected' : '' %>>Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="role">Role</label>
+                    <select id="roleId" name="roleId" class="form-control">
+                        <option value="R1" <%= data.roleId === 'R1' ? 'selected' : '' %>>Patient</option>
+                        <option value="R2" <%= data.roleId === 'R2' ? 'selected' : '' %>>Doctor</option>
+                        <option value="R3" <%= data.roleId === 'R3' ? 'selected' : '' %>>Admin</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+        
+        <div class="back-link">
+            <a href="/get-crud">← Back to User List</a>
+        </div>
+    </div>
+</body>
+</html>
